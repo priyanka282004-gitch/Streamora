@@ -1,0 +1,45 @@
+export const formatDate = (dateString?: string | null): string => {
+  if (!dateString) return 'N/A';
+  try {
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return 'N/A';
+    return new Intl.DateTimeFormat('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    }).format(date);
+  } catch {
+    return 'N/A';
+  }
+};
+
+export const formatYear = (dateString?: string | null): string => {
+  if (!dateString) return 'N/A';
+  const year = dateString.split('-')[0];
+  return year && year.length === 4 ? year : 'N/A';
+};
+
+export const formatRating = (rating?: number | null): string => {
+  if (rating === undefined || rating === null || isNaN(rating) || rating === 0) {
+    return 'NR';
+  }
+  return rating.toFixed(1);
+};
+
+export const formatRuntime = (minutes?: number | null): string => {
+  if (!minutes || minutes <= 0) return 'N/A';
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+  if (hours === 0) return `${remainingMinutes}m`;
+  if (remainingMinutes === 0) return `${hours}h`;
+  return `${hours}h ${remainingMinutes}m`;
+};
+
+export const formatCurrency = (amount?: number | null): string => {
+  if (!amount || amount <= 0) return 'N/A';
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0,
+  }).format(amount);
+};

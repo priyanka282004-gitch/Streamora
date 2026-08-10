@@ -1,0 +1,68 @@
+import { MoodOption } from '@/types/tmdb';
+
+export const MOOD_OPTIONS: MoodOption[] = [
+  {
+    id: 'adrenaline',
+    name: 'Adrenaline Rush',
+    emoji: '⚡',
+    description: 'High-octane action, thrillers, and intense adventures',
+    genreIds: [28, 12, 53, 10759],
+    color: 'from-amber-500 to-rose-600',
+  },
+  {
+    id: 'funny',
+    name: 'Laugh Out Loud',
+    emoji: '😂',
+    description: 'Witty comedies, feel-good humor, and hilarious sitcoms',
+    genreIds: [35, 16, 10751],
+    color: 'from-yellow-400 to-amber-600',
+  },
+  {
+    id: 'mind-bending',
+    name: 'Mind Bending',
+    emoji: '🌀',
+    description: 'Complex sci-fi, psychological mystery, and unexpected twists',
+    genreIds: [878, 9648, 10765],
+    color: 'from-cyan-500 to-blue-600',
+  },
+  {
+    id: 'emotional',
+    name: 'Deep & Emotional',
+    emoji: '🎭',
+    description: 'Powerful dramas, touching stories, and character studies',
+    genreIds: [18, 36, 10752],
+    color: 'from-purple-500 to-indigo-600',
+  },
+  {
+    id: 'romantic',
+    name: 'Hopeless Romantic',
+    emoji: '💖',
+    description: 'Sweet romances, love stories, and heartwarming journeys',
+    genreIds: [10749, 35, 18],
+    color: 'from-pink-500 to-rose-500',
+  },
+  {
+    id: 'scary',
+    name: 'Spooky & Dark',
+    emoji: '👻',
+    description: 'Chilling horror, supernatural thrillers, and dark mysteries',
+    genreIds: [27, 53, 9648],
+    color: 'from-emerald-600 to-teal-900',
+  },
+  {
+    id: 'relaxing',
+    name: 'Cozy & Chill',
+    emoji: '☕',
+    description: 'Lighthearted animation, calming documentaries, and comfort watches',
+    genreIds: [99, 16, 10751],
+    color: 'from-teal-400 to-emerald-600',
+  },
+  {
+    id: 'sci-fi',
+    name: 'Futuristic Sci-Fi',
+    emoji: '🚀',
+    description: 'Space exploration, cyber technology, and alien worlds',
+    genreIds: [878, 14, 10765],
+    color: 'from-violet-500 to-purple-800',
+  },
+];
