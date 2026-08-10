@@ -49,14 +49,18 @@ export const ALL_GENRES: Genre[] = Array.from(
 
 export const LANGUAGES = [
   { code: 'en', name: 'English' },
-  { code: 'es', name: 'Spanish' },
-  { code: 'fr', name: 'French' },
-  { code: 'de', name: 'German' },
-  { code: 'ja', name: 'Japanese' },
-  { code: 'ko', name: 'Korean' },
-  { code: 'it', name: 'Italian' },
-  { code: 'hi', name: 'Hindi' },
-  { code: 'zh', name: 'Chinese' },
+  { code: 'ta', name: 'Tamil (தமிழ்)' },
+  { code: 'hi', name: 'Hindi (हिन्दी)' },
+  { code: 'te', name: 'Telugu (తెలుగు)' },
+  { code: 'ml', name: 'Malayalam (മലയാളം)' },
+  { code: 'kn', name: 'Kannada (ಕನ್ನಡ)' },
+  { code: 'es', name: 'Spanish (Español)' },
+  { code: 'fr', name: 'French (Français)' },
+  { code: 'de', name: 'German (Deutsch)' },
+  { code: 'ja', name: 'Japanese (日本語)' },
+  { code: 'ko', name: 'Korean (한국어)' },
+  { code: 'it', name: 'Italian (Italiano)' },
+  { code: 'zh', name: 'Chinese (中文)' },
 ];
 
 export const getGenreName = (genreId: number): string => {

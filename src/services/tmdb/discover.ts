@@ -29,7 +29,7 @@ const applyFallbackFilters = (filters: FilterState): MediaItem[] => {
   }
 
   if (filters.language !== 'all') {
-    list = list.filter((m) => (m.original_title ? true : true));
+    list = list.filter((m) => m.original_language === filters.language);
   }
 
   if (filters.minRating > 0) {

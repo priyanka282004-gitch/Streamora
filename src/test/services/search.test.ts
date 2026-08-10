@@ -16,11 +16,24 @@ describe('Search Service', () => {
     expect(hasInterstellar).toBe(true);
   });
 
-  it('returns matching items when searching for "dark knight"', async () => {
-    const res = await searchMulti('dark knight');
+  it('returns matching items when searching for current/2026 title "Superman"', async () => {
+    const res = await searchMulti('Superman');
     expect(res.results.length).toBeGreaterThan(0);
-    const hasDarkKnight = res.results.some((item) => item.title.toLowerCase().includes('dark knight'));
-    expect(hasDarkKnight).toBe(true);
+    const hasSuperman = res.results.some((item) => item.title.toLowerCase().includes('superman'));
+    expect(hasSuperman).toBe(true);
+  });
+
+  it('returns matching Tamil titles when searching for "Leo"', async () => {
+    const res = await searchMulti('Leo');
+    expect(res.results.length).toBeGreaterThan(0);
+    const hasLeo = res.results.some((item) => item.title.toLowerCase().includes('leo'));
+    expect(hasLeo).toBe(true);
+  });
+
+  it('filters results by language "ta" when specified', async () => {
+    const res = await searchMulti('Vikram', 1, 'ta');
+    expect(res.results.length).toBeGreaterThan(0);
+    expect(res.results.every((item) => item.original_language === 'ta')).toBe(true);
   });
 
   it('returns empty results when searching for empty string', async () => {

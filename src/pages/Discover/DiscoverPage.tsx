@@ -20,7 +20,7 @@ export const DiscoverPage: React.FC = () => {
       mediaType: (searchParams.get('type') as 'all' | 'movie' | 'tv') || 'all',
       genreId: searchParams.get('genre') || 'all',
       year: searchParams.get('year') || 'all',
-      language: searchParams.get('lang') || 'all',
+      language: searchParams.get('language') || searchParams.get('lang') || 'all',
       minRating: Number(searchParams.get('rating') || '0'),
       sortBy:
         (searchParams.get('sort') as FilterState['sortBy']) || 'popularity.desc',
@@ -29,7 +29,14 @@ export const DiscoverPage: React.FC = () => {
 
   const updateFilter = (key: string, value: string) => {
     const newParams = new URLSearchParams(searchParams);
-    if (value === 'all' || value === '0') {
+    if (key === 'language' || key === 'lang') {
+      newParams.delete('lang');
+      if (value === 'all' || value === '') {
+        newParams.delete('language');
+      } else {
+        newParams.set('language', value);
+      }
+    } else if (value === 'all' || value === '0') {
       newParams.delete(key);
     } else {
       newParams.set(key, value);
@@ -150,7 +157,7 @@ export const DiscoverPage: React.FC = () => {
             <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Language</label>
             <select
               value={filters.language}
-              onChange={(e) => updateFilter('lang', e.target.value)}
+              onChange={(e) => updateFilter('language', e.target.value)}
               className="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none"
             >
               <option value="all">All Languages</option>

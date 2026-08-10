@@ -46,6 +46,17 @@ export const getAiringTodayTVShows = async (page = 1): Promise<TMDBResponse<TVSh
   }
 };
 
+export const getOnTheAirTVShows = async (page = 1): Promise<TMDBResponse<TVShow>> => {
+  if (!isApiKeyValid()) {
+    return { page: 1, results: MOCK_TV_SHOWS, total_pages: 1, total_results: MOCK_TV_SHOWS.length };
+  }
+  try {
+    return await fetchTMDB<TMDBResponse<TVShow>>('/tv/on_the_air', { page });
+  } catch {
+    return { page: 1, results: MOCK_TV_SHOWS, total_pages: 1, total_results: MOCK_TV_SHOWS.length };
+  }
+};
+
 export const getTVDetails = async (id: number): Promise<TVDetails> => {
   if (!isApiKeyValid()) {
     const found = MOCK_TV_SHOWS.find((t) => t.id === id) || MOCK_TV_SHOWS[0];

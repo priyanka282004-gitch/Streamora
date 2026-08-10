@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getMovieDetails } from '@/services/tmdb/movies';
 import { getImageUrl, normalizeMediaItem } from '@/utils/tmdbHelpers';
-import { formatDate, formatRating, formatRuntime, formatCurrency } from '@/utils/formatters';
+import { formatDate, formatRating, formatRuntime, formatCurrency, formatLanguage } from '@/utils/formatters';
 import { Button } from '@/components/common/Button';
 import { Badge } from '@/components/common/Badge';
 import { MovieCarousel } from '@/components/movie/MovieCarousel';
@@ -198,7 +198,7 @@ export const MovieDetailsPage: React.FC = () => {
             </div>
             <div className="flex justify-between items-center">
               <span className="text-slate-400">Original Language</span>
-              <span className="font-semibold text-slate-200 uppercase">{movie.original_language || 'EN'}</span>
+              <span className="font-semibold text-slate-200">{formatLanguage(movie.original_language)}</span>
             </div>
             {movie.budget !== undefined && movie.budget > 0 && (
               <div className="flex justify-between items-center">

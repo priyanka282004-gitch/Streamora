@@ -2,6 +2,17 @@ import { fetchTMDB, isApiKeyValid } from './client';
 import { Movie, MovieDetails, TMDBResponse } from '@/types/tmdb';
 import { MOCK_MOVIES } from './mockData';
 
+export const getNowPlayingMovies = async (page = 1): Promise<TMDBResponse<Movie>> => {
+  if (!isApiKeyValid()) {
+    return { page: 1, results: MOCK_MOVIES, total_pages: 1, total_results: MOCK_MOVIES.length };
+  }
+  try {
+    return await fetchTMDB<TMDBResponse<Movie>>('/movie/now_playing', { page });
+  } catch {
+    return { page: 1, results: MOCK_MOVIES, total_pages: 1, total_results: MOCK_MOVIES.length };
+  }
+};
+
 export const getPopularMovies = async (page = 1): Promise<TMDBResponse<Movie>> => {
   if (!isApiKeyValid()) {
     return { page: 1, results: MOCK_MOVIES, total_pages: 1, total_results: MOCK_MOVIES.length };

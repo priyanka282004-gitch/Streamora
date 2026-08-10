@@ -66,6 +66,7 @@ export interface MediaItem {
   number_of_seasons?: number;
   number_of_episodes?: number;
   tagline?: string;
+  original_language?: string;
 }
 
 export interface CastMember {
@@ -152,8 +153,8 @@ export interface TVDetails extends TVShow {
 export interface FilterState {
   mediaType: 'all' | 'movie' | 'tv';
   genreId: string; // 'all' or genre ID number
-  year: string; // 'all' or year
-  language: string; // 'all' or language code
+  year: string; // 'all' or year (e.g. '2026')
+  language: string; // 'all' or language code (e.g. 'ta', 'en')
   minRating: number; // 0 to 10
   sortBy: 'popularity.desc' | 'vote_average.desc' | 'primary_release_date.desc' | 'title.asc';
 }

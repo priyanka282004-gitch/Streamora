@@ -55,5 +55,6 @@ export const normalizeMediaItem = (item: Movie | TVShow | MediaItem): MediaItem 
     number_of_seasons: 'number_of_seasons' in item ? item.number_of_seasons : undefined,
     number_of_episodes: 'number_of_episodes' in item ? item.number_of_episodes : undefined,
     tagline: item.tagline,
+    original_language: item.original_language || 'en',
   };
 };

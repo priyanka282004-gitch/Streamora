@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getTVDetails } from '@/services/tmdb/tv';
 import { getImageUrl, normalizeMediaItem } from '@/utils/tmdbHelpers';
-import { formatDate, formatRating } from '@/utils/formatters';
+import { formatDate, formatRating, formatLanguage } from '@/utils/formatters';
 import { Button } from '@/components/common/Button';
 import { Badge } from '@/components/common/Badge';
 import { MovieCarousel } from '@/components/movie/MovieCarousel';
@@ -213,7 +213,7 @@ export const TVDetailsPage: React.FC = () => {
             </div>
             <div className="flex justify-between items-center">
               <span className="text-slate-400">Language</span>
-              <span className="font-semibold text-slate-200 uppercase">{tv.original_language || 'EN'}</span>
+              <span className="font-semibold text-slate-200">{formatLanguage(tv.original_language)}</span>
             </div>
           </div>
         </div>

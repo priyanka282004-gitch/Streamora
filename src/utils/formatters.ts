@@ -43,3 +43,23 @@ export const formatCurrency = (amount?: number | null): string => {
     maximumFractionDigits: 0,
   }).format(amount);
 };
+
+export const formatLanguage = (langCode?: string | null): string => {
+  if (!langCode) return 'English (EN)';
+  const langMap: Record<string, string> = {
+    en: 'English (EN)',
+    ta: 'Tamil (தமிழ்)',
+    hi: 'Hindi (हिन्दी)',
+    te: 'Telugu (తెలుగు)',
+    ml: 'Malayalam (മലയാളം)',
+    kn: 'Kannada (ಕನ್ನಡ)',
+    es: 'Spanish (ES)',
+    fr: 'French (FR)',
+    de: 'German (DE)',
+    ja: 'Japanese (JA)',
+    ko: 'Korean (KO)',
+    it: 'Italian (IT)',
+    zh: 'Chinese (ZH)',
+  };
+  return langMap[langCode.toLowerCase()] || langCode.toUpperCase();
+};
