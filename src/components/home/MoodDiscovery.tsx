@@ -3,16 +3,20 @@ import { MOOD_OPTIONS } from '@/constants/moods';
 import { MediaItem, MoodOption } from '@/types/tmdb';
 import { MovieCarousel } from '@/components/movie/MovieCarousel';
 import { getMockMediaList } from '@/services/tmdb/mockData';
+import { deduplicateMediaItems } from '@/utils/tmdbHelpers';
 import { Sparkles } from 'lucide-react';
 
 export interface MoodDiscoveryProps {
   onOpenTrailer: (item: MediaItem) => void;
+  excludeId?: number;
 }
 
-export const MoodDiscovery: React.FC<MoodDiscoveryProps> = ({ onOpenTrailer }) => {
+export const MoodDiscovery: React.FC<MoodDiscoveryProps> = ({ onOpenTrailer, excludeId }) => {
   const [selectedMood, setSelectedMood] = useState<MoodOption>(MOOD_OPTIONS[0]);
 
-  const allItems = getMockMediaList();
+  const allItems = deduplicateMediaItems(
+    getMockMediaList().filter((item) => (excludeId ? item.id !== excludeId : true))
+  );
 
   const filteredItems = allItems.filter((item) => {
     if (!item.genre_ids) return false;
@@ -20,7 +24,7 @@ export const MoodDiscovery: React.FC<MoodDiscoveryProps> = ({ onOpenTrailer }) =
   });
 
   return (
-    <section className="my-12 p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800 flex flex-col gap-6 shadow-xl">
+    <section className="my-6 sm:my-8 p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800 flex flex-col gap-6 shadow-xl">
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2 text-cyan-400 font-bold text-xs uppercase tracking-widest">
           <Sparkles className="w-4 h-4" />

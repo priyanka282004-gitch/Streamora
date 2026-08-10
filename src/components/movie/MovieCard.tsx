@@ -33,6 +33,7 @@ export const MovieCard: React.FC<MovieCardProps> = ({ item: rawItem, onOpenTrail
         <img
           src={posterUrl}
           alt={item.title}
+          referrerPolicy="no-referrer"
           loading={priority ? 'eager' : 'lazy'}
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
           onError={(e) => {

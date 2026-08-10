@@ -154,7 +154,7 @@ export const HomePage: React.FC = () => {
       )}
 
       {/* Mood Discovery Feature */}
-      <MoodDiscovery onOpenTrailer={(item) => setSelectedTrailerMedia(item)} />
+      <MoodDiscovery excludeId={heroItem?.id} onOpenTrailer={(item) => setSelectedTrailerMedia(item)} />
 
       {/* Genre Grid Quick Explorer */}
       <section className="my-8 flex flex-col gap-4">
