@@ -238,6 +238,8 @@ export const MovieDetailsPage: React.FC = () => {
         isOpen={trailerModalOpen}
         onClose={() => setTrailerModalOpen(false)}
         title={movie.title}
+        mediaId={movie.id}
+        mediaType="movie"
         videos={videos}
       />
     </div>

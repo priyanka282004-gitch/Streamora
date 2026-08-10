@@ -3,23 +3,61 @@ import { FilterState, MediaItem, TMDBResponse, Movie, TVShow } from '@/types/tmd
 import { getMockMediaList } from './mockData';
 import { normalizeMediaItem } from '@/utils/tmdbHelpers';
 
+const applyFallbackFilters = (filters: FilterState): MediaItem[] => {
+  let list = getMockMediaList();
+
+  if (filters.mediaType !== 'all') {
+    list = list.filter((m) => m.media_type === filters.mediaType);
+  }
+
+  if (filters.genreId !== 'all') {
+    const genreIdNum = Number(filters.genreId);
+    list = list.filter((m) => m.genre_ids?.includes(genreIdNum));
+  }
+
+  if (filters.year !== 'all') {
+    list = list.filter((m) => {
+      const year = (m.release_date || '').split('-')[0];
+      if (filters.year === '2020s') {
+        return year.startsWith('202');
+      }
+      if (filters.year === '2010s') {
+        return year.startsWith('201');
+      }
+      return year === filters.year;
+    });
+  }
+
+  if (filters.language !== 'all') {
+    list = list.filter((m) => (m.original_title ? true : true));
+  }
+
+  if (filters.minRating > 0) {
+    list = list.filter((m) => m.vote_average >= filters.minRating);
+  }
+
+  // Sort
+  if (filters.sortBy === 'vote_average.desc') {
+    list.sort((a, b) => b.vote_average - a.vote_average);
+  } else if (filters.sortBy === 'primary_release_date.desc') {
+    list.sort((a, b) => (b.release_date || '').localeCompare(a.release_date || ''));
+  } else if (filters.sortBy === 'title.asc') {
+    list.sort((a, b) => a.title.localeCompare(b.title));
+  } else {
+    // popularity.desc
+    list.sort((a, b) => b.popularity - a.popularity);
+  }
+
+  return list;
+};
+
 export const discoverMedia = async (
   filters: FilterState,
   page = 1
 ): Promise<TMDBResponse<MediaItem>> => {
   if (!isApiKeyValid()) {
-    let mockList = getMockMediaList();
-    if (filters.mediaType !== 'all') {
-      mockList = mockList.filter((m) => m.media_type === filters.mediaType);
-    }
-    if (filters.genreId !== 'all') {
-      const genreIdNum = Number(filters.genreId);
-      mockList = mockList.filter((m) => m.genre_ids?.includes(genreIdNum));
-    }
-    if (filters.minRating > 0) {
-      mockList = mockList.filter((m) => m.vote_average >= filters.minRating);
-    }
-    return { page: 1, results: mockList, total_pages: 1, total_results: mockList.length };
+    const filtered = applyFallbackFilters(filters);
+    return { page: 1, results: filtered, total_pages: 1, total_results: filtered.length };
   }
 
   const endpoint = filters.mediaType === 'tv' ? '/discover/tv' : '/discover/movie';
@@ -34,9 +72,9 @@ export const discoverMedia = async (
   }
   if (filters.year !== 'all') {
     if (filters.mediaType === 'tv') {
-      params.first_air_date_year = filters.year;
+      params.first_air_date_year = filters.year.replace('s', '');
     } else {
-      params.primary_release_year = filters.year;
+      params.primary_release_year = filters.year.replace('s', '');
     }
   }
   if (filters.language !== 'all') {
@@ -74,11 +112,9 @@ export const discoverMedia = async (
       total_pages: data.total_pages,
       total_results: data.total_results,
     };
-  } catch {
-    let mockList = getMockMediaList();
-    if (filters.mediaType !== 'all') {
-      mockList = mockList.filter((m) => m.media_type === filters.mediaType);
-    }
-    return { page: 1, results: mockList, total_pages: 1, total_results: mockList.length };
+  } catch (error) {
+    console.warn('[TMDB Discover Error] Falling back to local filter matching:', error);
+    const filtered = applyFallbackFilters(filters);
+    return { page: 1, results: filtered, total_pages: 1, total_results: filtered.length };
   }
 };

@@ -3,18 +3,42 @@ import { MediaItem, TMDBResponse, Movie, TVShow } from '@/types/tmdb';
 import { getMockMediaList } from './mockData';
 import { normalizeMediaItem } from '@/utils/tmdbHelpers';
 
+const searchFallbackList = (query: string): MediaItem[] => {
+  const cleanQuery = query.toLowerCase().trim();
+  if (!cleanQuery) return [];
+
+  const mockList = getMockMediaList();
+  const words = cleanQuery.split(/\s+/).filter(Boolean);
+
+  return mockList.filter((item) => {
+    const title = item.title.toLowerCase();
+    const origTitle = (item.original_title || '').toLowerCase();
+    const overview = (item.overview || '').toLowerCase();
+    const tagline = (item.tagline || '').toLowerCase();
+
+    // Exact or direct substring match
+    if (
+      title.includes(cleanQuery) ||
+      origTitle.includes(cleanQuery) ||
+      overview.includes(cleanQuery) ||
+      tagline.includes(cleanQuery)
+    ) {
+      return true;
+    }
+
+    // Match all keywords if multiple words were entered
+    return words.every((w) => title.includes(w) || origTitle.includes(w) || overview.includes(w));
+  });
+};
+
 export const searchMulti = async (query: string, page = 1): Promise<TMDBResponse<MediaItem>> => {
-  if (!query || query.trim() === '') {
+  const cleanQuery = (query || '').trim();
+  if (!cleanQuery) {
     return { page: 1, results: [], total_pages: 0, total_results: 0 };
   }
 
   if (!isApiKeyValid()) {
-    const mockList = getMockMediaList();
-    const filtered = mockList.filter(
-      (item) =>
-        item.title.toLowerCase().includes(query.toLowerCase()) ||
-        item.overview.toLowerCase().includes(query.toLowerCase())
-    );
+    const filtered = searchFallbackList(cleanQuery);
     return { page: 1, results: filtered, total_pages: 1, total_results: filtered.length };
   }
 
@@ -35,7 +59,7 @@ export const searchMulti = async (query: string, page = 1): Promise<TMDBResponse
       genre_ids?: number[];
     }
 
-    const data = await fetchTMDB<TMDBResponse<RawSearchResult>>('/search/multi', { query, page });
+    const data = await fetchTMDB<TMDBResponse<RawSearchResult>>('/search/multi', { query: cleanQuery, page });
     const normalizedResults: MediaItem[] = data.results
       .filter((item) => item.media_type === 'movie' || item.media_type === 'tv')
       .map((item) =>
@@ -51,13 +75,9 @@ export const searchMulti = async (query: string, page = 1): Promise<TMDBResponse
       total_pages: data.total_pages,
       total_results: data.total_results,
     };
-  } catch {
-    const mockList = getMockMediaList();
-    const filtered = mockList.filter(
-      (item) =>
-        item.title.toLowerCase().includes(query.toLowerCase()) ||
-        item.overview.toLowerCase().includes(query.toLowerCase())
-    );
+  } catch (error) {
+    console.warn(`[TMDB Search Error] Query "${cleanQuery}" failed, falling back to local list:`, error);
+    const filtered = searchFallbackList(cleanQuery);
     return { page: 1, results: filtered, total_pages: 1, total_results: filtered.length };
   }
 };

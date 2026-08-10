@@ -180,7 +180,8 @@ export const SearchPage: React.FC = () => {
           isOpen={Boolean(selectedTrailerMedia)}
           onClose={() => setSelectedTrailerMedia(null)}
           title={selectedTrailerMedia.title}
-          videos={[]}
+          mediaId={selectedTrailerMedia.id}
+          mediaType={selectedTrailerMedia.media_type}
         />
       )}
     </div>

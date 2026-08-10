@@ -233,6 +233,8 @@ export const TVDetailsPage: React.FC = () => {
         isOpen={trailerModalOpen}
         onClose={() => setTrailerModalOpen(false)}
         title={tv.name}
+        mediaId={tv.id}
+        mediaType="tv"
         videos={videos}
       />
     </div>
