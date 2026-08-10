@@ -15,6 +15,7 @@ import { Link } from 'react-router-dom';
 import { Sparkles, ArrowRight, Clock } from 'lucide-react';
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
 import { Button } from '@/components/common/Button';
+import { deduplicateMediaItems } from '@/utils/tmdbHelpers';
 
 export const HomePage: React.FC = () => {
   const [selectedTrailerMedia, setSelectedTrailerMedia] = useState<MediaItem | null>(null);
@@ -43,6 +44,13 @@ export const HomePage: React.FC = () => {
   });
 
   const heroItem = trendingData?.results[0];
+  const trendingItems = deduplicateMediaItems(
+    (trendingData?.results || []).filter((item) => item.id !== heroItem?.id)
+  );
+  const popularMoviesItems = deduplicateMediaItems(
+    (popularMoviesData?.results || []).filter((item) => item.id !== heroItem?.id)
+  );
+  const popularTVItems = deduplicateMediaItems(popularTVData?.results || []);
 
   if (isTrendingError) {
     return (
@@ -67,7 +75,7 @@ export const HomePage: React.FC = () => {
           <MovieCarousel
             title="Continue Exploring"
             subtitle="Pick up where you left off"
-            items={recentlyViewed}
+            items={deduplicateMediaItems(recentlyViewed)}
             onOpenTrailer={(item) => setSelectedTrailerMedia(item)}
           />
         </section>
@@ -81,11 +89,11 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       ) : (
-        trendingData && (
+        trendingItems.length > 0 && (
           <MovieCarousel
             title="Trending This Week"
             subtitle="The most talked-about movies & TV shows across the globe"
-            items={trendingData.results}
+            items={trendingItems}
             onOpenTrailer={(item) => setSelectedTrailerMedia(item)}
             actionButton={
               <Link to="/trending" className="text-xs font-semibold text-brand-400 hover:text-brand-300 flex items-center gap-1">
@@ -105,11 +113,11 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       ) : (
-        popularMoviesData && (
+        popularMoviesItems.length > 0 && (
           <MovieCarousel
             title="Popular Movies"
             subtitle="Critically acclaimed and blockbuster films"
-            items={popularMoviesData.results}
+            items={popularMoviesItems}
             onOpenTrailer={(item) => setSelectedTrailerMedia(item)}
             actionButton={
               <Link to="/movies" className="text-xs font-semibold text-brand-400 hover:text-brand-300 flex items-center gap-1">
@@ -129,11 +137,11 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       ) : (
-        popularTVData && (
+        popularTVItems.length > 0 && (
           <MovieCarousel
             title="Popular TV Shows"
             subtitle="Top binge-worthy series and trending TV shows"
-            items={popularTVData.results}
+            items={popularTVItems}
             onOpenTrailer={(item) => setSelectedTrailerMedia(item)}
             actionButton={
               <Link to="/tv-shows" className="text-xs font-semibold text-brand-400 hover:text-brand-300 flex items-center gap-1">

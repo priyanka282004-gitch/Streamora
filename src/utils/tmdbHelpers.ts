@@ -58,3 +58,13 @@ export const normalizeMediaItem = (item: Movie | TVShow | MediaItem): MediaItem 
     original_language: item.original_language || 'en',
   };
 };
+
+export const deduplicateMediaItems = <T extends { id: number; media_type?: string }>(items: T[]): T[] => {
+  const seen = new Set<string>();
+  return items.filter((item) => {
+    const key = `${item.media_type || 'item'}_${item.id}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+};

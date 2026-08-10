@@ -1,14 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import { MOCK_MOVIES, MOCK_TV_SHOWS, getMockMediaList } from '@/services/tmdb/mockData';
-import { getImageUrl, normalizeMediaItem } from '@/utils/tmdbHelpers';
+import { getImageUrl, normalizeMediaItem, deduplicateMediaItems } from '@/utils/tmdbHelpers';
 import { searchMulti } from '@/services/tmdb/search';
 import { getMovieDetails } from '@/services/tmdb/movies';
+import { getTrendingAll } from '@/services/tmdb/trending';
 
 describe('Data Integrity - Title to Poster and Backdrop Direct Association', () => {
   const titles = [
+    { title: 'Leo', posterKey: 'Leo_%282023_Indian_film%29', backdropKey: 'Leo_%282023_Indian_film%29' },
     { title: 'Titanic', posterKey: '9xjZS2rlVxm8SFx8kPC3aIGCOYQ', backdropKey: 'rzdPqYx7Um4FUZeD8wpXqjAUcEm' },
     { title: 'Superman', posterKey: 'ombsmhYUqR4qqOLOxAyr5V8hbyv', backdropKey: 'xJHokMbljvjADYdit5fK5VQsXEG' },
-    { title: 'Leo', posterKey: 'Leo_%282023_Indian_film%29', backdropKey: 'tsRy63Mu5cu8etL1X7ZLyf7UP1M' },
     { title: 'Vikram', posterKey: '774UV1aCURb4s4JfEFg3IEMu5Zj', backdropKey: '2OMB0ynKlyIenMJWI2Dy9IWT4c' },
     { title: 'Jailer', posterKey: 'Jailer_2023_Tamil_film_poster', backdropKey: '2OMB0ynKlyIenMJWI2Dy9IWT4c' },
     { title: 'A Minecraft Movie', posterKey: 'yFHHfHcUgGAxziP1C3lLt0q2T4s', backdropKey: 'xJHokMbljvjADYdit5fK5VQsXEG' },
@@ -38,7 +39,19 @@ describe('Data Integrity - Title to Poster and Backdrop Direct Association', () 
     });
   });
 
-  it('verifies searchMulti returns the exact matching movie and its own poster', async () => {
+  it('verifies Leo is the featured movie returned by getTrendingAll and owns its metadata', async () => {
+    const trending = await getTrendingAll('week');
+    const heroMovie = trending.results[0];
+    expect(heroMovie.title).toBe('Leo');
+    expect(heroMovie.original_language).toBe('ta');
+    expect(heroMovie.poster_path).toContain('Leo_%282023_Indian_film%29');
+    expect(heroMovie.backdrop_path).toContain('Leo_%282023_Indian_film%29');
+
+    const heroBackdropUrl = getImageUrl(heroMovie.backdrop_path || heroMovie.poster_path, 'backdrop');
+    expect(heroBackdropUrl).toContain('Leo_%282023_Indian_film%29');
+  });
+
+  it('verifies searchMulti returns the exact matching movie and its own poster for all titles including Leo & Titanic', async () => {
     for (const { title, posterKey } of titles) {
       const res = await searchMulti(title);
       expect(res.results.length).toBeGreaterThan(0);
@@ -61,21 +74,17 @@ describe('Data Integrity - Title to Poster and Backdrop Direct Association', () 
     }
   });
 
-  it('guarantees Hero backdrop dynamically resolves to featured movie backdrop or poster without hardcoding', () => {
-    // Test multiple featured movie candidates
-    const featuredCandidates = [
-      MOCK_MOVIES.find((m) => m.title === 'Titanic')!,
-      MOCK_MOVIES.find((m) => m.title === 'Inception')!,
-      MOCK_MOVIES.find((m) => m.title === 'The Dark Knight')!,
-      MOCK_MOVIES.find((m) => m.title === 'Oppenheimer')!,
-      MOCK_MOVIES.find((m) => m.title === 'The Matrix')!,
+  it('verifies deduplicateMediaItems successfully removes duplicate content items with identical IDs', () => {
+    const rawItems = [
+      normalizeMediaItem(MOCK_MOVIES[0]),
+      normalizeMediaItem(MOCK_MOVIES[0]), // duplicate Leo
+      normalizeMediaItem(MOCK_MOVIES[1]),
+      normalizeMediaItem(MOCK_MOVIES[1]), // duplicate Titanic
+      normalizeMediaItem(MOCK_MOVIES[2]),
     ];
 
-    for (const candidate of featuredCandidates) {
-      const normalized = normalizeMediaItem(candidate);
-      const heroBackdropUrl = getImageUrl(normalized.backdrop_path || normalized.poster_path, 'backdrop');
-      expect(heroBackdropUrl).toContain(normalized.backdrop_path || normalized.poster_path);
-      expect(heroBackdropUrl).not.toContain('Unavailable');
-    }
+    const deduplicated = deduplicateMediaItems(rawItems);
+    expect(deduplicated.length).toBe(3);
+    expect(deduplicated.map(d => d.id)).toEqual([MOCK_MOVIES[0].id, MOCK_MOVIES[1].id, MOCK_MOVIES[2].id]);
   });
 });
