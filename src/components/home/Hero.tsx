@@ -18,7 +18,7 @@ export const Hero: React.FC<HeroProps> = ({ item, onOpenTrailer }) => {
   const { isInWatchlist, toggleWatchlist } = useWatchlist();
   const inWatchlist = isInWatchlist(item.id, item.media_type);
 
-  const backdropUrl = getImageUrl(item.backdrop_path, 'backdrop');
+  const backdropUrl = getImageUrl(item.backdrop_path || item.poster_path, 'backdrop');
   const detailPath = item.media_type === 'movie' ? `/movie/${item.id}` : `/tv/${item.id}`;
 
   return (
@@ -29,6 +29,15 @@ export const Hero: React.FC<HeroProps> = ({ item, onOpenTrailer }) => {
           src={backdropUrl}
           alt={item.title}
           className="w-full h-full object-cover object-center scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out"
+          onError={(e) => {
+            const target = e.target as HTMLImageElement;
+            const posterSrc = getImageUrl(item.poster_path, 'poster');
+            if (item.poster_path && target.src !== posterSrc) {
+              target.src = posterSrc;
+            } else {
+              target.src = getImageUrl(null, 'backdrop');
+            }
+          }}
         />
         {/* Layered Gradient Overlays for Maximum Legibility */}
         <div className="absolute inset-0 bg-gradient-to-t from-dark-bg via-dark-bg/60 to-transparent" />
