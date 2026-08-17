@@ -10,6 +10,7 @@ import { MovieCarousel } from '@/components/movie/MovieCarousel';
 import { DetailsSkeleton } from '@/components/common/Skeleton';
 import { ErrorState } from '@/components/common/ErrorState';
 import { TrailerModal } from '@/components/common/TrailerModal';
+import { PosterImage } from '@/components/common/PosterImage';
 import { useWatchlist } from '@/context/WatchlistContext';
 import { useFavorites } from '@/context/FavoritesContext';
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
@@ -45,7 +46,6 @@ export const MovieDetailsPage: React.FC = () => {
   const inFavorites = isFavorite(movie.id, 'movie');
 
   const backdropUrl = getImageUrl(movie.backdrop_path, 'backdrop');
-  const posterUrl = getImageUrl(movie.poster_path, 'poster');
 
   const cast = movie.credits?.cast || [];
   const videos = movie.videos?.results || [];
@@ -70,7 +70,12 @@ export const MovieDetailsPage: React.FC = () => {
           <div className="flex flex-col md:flex-row gap-8 items-start md:items-end">
             {/* High-res Poster Card */}
             <div className="w-48 sm:w-64 md:w-72 aspect-[2/3] rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-700/80 bg-slate-900 shrink-0 mx-auto md:mx-0">
-              <img src={posterUrl} alt={movie.title} className="w-full h-full object-cover" />
+              <PosterImage
+                src={movie.poster_path}
+                alt={movie.title}
+                priority={true}
+                className="w-full h-full object-cover"
+              />
             </div>
 
             {/* Title & Primary Metadata */}

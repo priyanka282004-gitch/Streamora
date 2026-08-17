@@ -7,6 +7,7 @@ import { formatRating, formatYear } from '@/utils/formatters';
 import { useWatchlist } from '@/context/WatchlistContext';
 import { useFavorites } from '@/context/FavoritesContext';
 import { Badge } from '@/components/common/Badge';
+import { PosterImage } from '@/components/common/PosterImage';
 
 export interface MovieCardProps {
   item: Movie | TVShow | MediaItem;
@@ -24,21 +25,16 @@ export const MovieCard: React.FC<MovieCardProps> = ({ item: rawItem, onOpenTrail
 
   const detailPath = item.media_type === 'movie' ? `/movie/${item.id}` : `/tv/${item.id}`;
 
-  const posterUrl = getImageUrl(item.poster_path, 'poster');
-
   return (
     <div className="group relative flex flex-col w-full rounded-2xl bg-dark-card border border-slate-800/80 overflow-hidden shadow-lg hover:shadow-card-dark hover:border-slate-700 transition-all duration-300 transform hover:-translate-y-1.5 flex-shrink-0">
       {/* Poster Image Container */}
       <div className="relative aspect-[2/3] w-full overflow-hidden bg-slate-900">
-        <img
-          src={posterUrl}
+        <PosterImage
+          src={item.poster_path}
           alt={item.title}
-          referrerPolicy="no-referrer"
-          loading={priority ? 'eager' : 'lazy'}
-          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-          onError={(e) => {
-            (e.target as HTMLImageElement).src = getImageUrl(null, 'poster');
-          }}
+          priority={priority}
+          className="w-full h-full"
+          imageClassName="group-hover:scale-105 transition-transform duration-500 ease-out"
         />
 
         {/* Gradient Overlay */}
@@ -46,9 +42,16 @@ export const MovieCard: React.FC<MovieCardProps> = ({ item: rawItem, onOpenTrail
 
         {/* Top Badges */}
         <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-none">
-          <Badge variant="glass" size="sm" className="font-semibold text-white uppercase tracking-wider">
-            {item.media_type}
-          </Badge>
+          <div className="flex items-center gap-1.5">
+            <Badge variant="glass" size="sm" className="font-semibold text-white uppercase tracking-wider">
+              {item.media_type}
+            </Badge>
+            {item.original_language === 'ta' && (
+              <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/90 text-slate-950 uppercase tracking-widest shadow-sm">
+                TAMIL
+              </span>
+            )}
+          </div>
           <div className="flex items-center gap-1 bg-black/60 backdrop-blur-md text-amber-400 font-mono text-xs px-2 py-1 rounded-md border border-amber-400/20 shadow-md">
             <Star className="w-3 h-3 fill-amber-400" />
             <span className="font-bold text-white">{formatRating(item.vote_average)}</span>

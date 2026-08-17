@@ -43,10 +43,10 @@ export const TrailerModal: React.FC<TrailerModalProps> = ({
           <Loader2 className="w-8 h-8 text-brand-500 animate-spin" />
           <span className="text-sm font-medium text-slate-300">Loading official trailer...</span>
         </div>
-      ) : bestTrailer ? (
+      ) : bestTrailer && bestTrailer.key ? (
         <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-inner">
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${bestTrailer.key}?autoplay=1&rel=0`}
+            src={`https://www.youtube.com/embed/${bestTrailer.key}?autoplay=1&rel=0`}
             title={`${title} Official Trailer`}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
@@ -58,7 +58,7 @@ export const TrailerModal: React.FC<TrailerModalProps> = ({
           <div className="p-4 rounded-full bg-slate-800/80 text-brand-400">
             <Film className="w-10 h-10" />
           </div>
-          <h3 className="text-xl font-bold text-white">Trailer Unavailable</h3>
+          <h3 className="text-xl font-bold text-white">Trailer not available for this title yet</h3>
           <p className="text-sm text-slate-400 max-w-md">
             No official trailer is currently linked for &quot;{title}&quot;. Check back soon or explore related titles.
           </p>

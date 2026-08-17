@@ -42,6 +42,7 @@ export interface TVShow {
   popularity: number;
   number_of_seasons?: number;
   number_of_episodes?: number;
+  episode_run_time?: number[];
   tagline?: string;
   status?: string;
   original_language?: string;
@@ -63,6 +64,7 @@ export interface MediaItem {
   popularity: number;
   media_type: MediaType;
   runtime?: number;
+  episode_run_time?: number[];
   number_of_seasons?: number;
   number_of_episodes?: number;
   tagline?: string;

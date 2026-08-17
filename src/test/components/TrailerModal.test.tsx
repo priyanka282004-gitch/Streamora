@@ -73,6 +73,6 @@ describe('TrailerModal Component', () => {
       />
     );
 
-    expect(screen.getByText('Trailer Unavailable')).toBeInTheDocument();
+    expect(screen.getByText('Trailer not available for this title yet')).toBeInTheDocument();
   });
 });

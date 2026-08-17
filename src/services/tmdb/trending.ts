@@ -1,14 +1,14 @@
 import { fetchTMDB, isApiKeyValid } from './client';
 import { MediaItem, TMDBResponse, Movie, TVShow } from '@/types/tmdb';
-import { getMockMediaList } from './mockData';
-import { normalizeMediaItem } from '@/utils/tmdbHelpers';
+import { getMockTrendingMedia } from './mockData';
+import { normalizeMediaItem, deduplicateMediaItems } from '@/utils/tmdbHelpers';
 
 export const getTrendingAll = async (
   timeWindow: 'day' | 'week' = 'week',
   page = 1
 ): Promise<TMDBResponse<MediaItem>> => {
   if (!isApiKeyValid()) {
-    const mockList = getMockMediaList();
+    const mockList = deduplicateMediaItems(getMockTrendingMedia(timeWindow));
     return { page: 1, results: mockList, total_pages: 1, total_results: mockList.length };
   }
 
@@ -30,9 +30,11 @@ export const getTrendingAll = async (
     }
 
     const data = await fetchTMDB<TMDBResponse<RawTrendingResult>>(`/trending/all/${timeWindow}`, { page });
-    const normalized = data.results
-      .filter((item) => item.media_type === 'movie' || item.media_type === 'tv')
-      .map((item) => normalizeMediaItem(item as Movie | TVShow));
+    const normalized = deduplicateMediaItems(
+      data.results
+        .filter((item) => item.media_type === 'movie' || item.media_type === 'tv')
+        .map((item) => normalizeMediaItem(item as Movie | TVShow))
+    );
 
     return {
       page: data.page,
@@ -41,7 +43,8 @@ export const getTrendingAll = async (
       total_results: data.total_results,
     };
   } catch {
-    const mockList = getMockMediaList();
+    const mockList = deduplicateMediaItems(getMockTrendingMedia(timeWindow));
     return { page: 1, results: mockList, total_pages: 1, total_results: mockList.length };
   }
 };
+

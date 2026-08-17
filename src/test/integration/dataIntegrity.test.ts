@@ -2,13 +2,15 @@ import { describe, it, expect } from 'vitest';
 import { MOCK_MOVIES, MOCK_TV_SHOWS, getMockMediaList } from '@/services/tmdb/mockData';
 import { getImageUrl, normalizeMediaItem, deduplicateMediaItems } from '@/utils/tmdbHelpers';
 import { searchMulti } from '@/services/tmdb/search';
-import { getMovieDetails } from '@/services/tmdb/movies';
+import { getMovieDetails, getPopularMovies, getHeroFeaturedMovie, fetchHomeSpotlightMedia } from '@/services/tmdb/movies';
 import { getTrendingAll } from '@/services/tmdb/trending';
 
 describe('Data Integrity - Title to Poster and Backdrop Direct Association', () => {
   const titles = [
-    { title: 'Leo', posterKey: 'Leo_%282023_Indian_film%29', backdropKey: 'Leo_%282023_Indian_film%29' },
+    { title: 'Dune: Part Two', posterKey: '1pdfLvkbY9ohJlCjQH2CZjjYVvJ', backdropKey: 'xOMo8BRK7PfcJv9JCnx7s520b2' },
+    { title: 'The Batman', posterKey: '74xTEgt7R36Fpooo50r9T25onhq', backdropKey: 'b0PlSFdDwbyK0cf5RxwDpaOJQvQ' },
     { title: 'Titanic', posterKey: '9xjZS2rlVxm8SFx8kPC3aIGCOYQ', backdropKey: 'rzdPqYx7Um4FUZeD8wpXqjAUcEm' },
+    { title: 'Leo', posterKey: 'Leo_%282023_Indian_film%29', backdropKey: 'Leo_%282023_Indian_film%29' },
     { title: 'Superman', posterKey: 'ombsmhYUqR4qqOLOxAyr5V8hbyv', backdropKey: 'xJHokMbljvjADYdit5fK5VQsXEG' },
     { title: 'Vikram', posterKey: '774UV1aCURb4s4JfEFg3IEMu5Zj', backdropKey: '2OMB0ynKlyIenMJWI2Dy9IWT4c' },
     { title: 'Jailer', posterKey: 'Jailer_2023_Tamil_film_poster', backdropKey: '2OMB0ynKlyIenMJWI2Dy9IWT4c' },
@@ -18,12 +20,10 @@ describe('Data Integrity - Title to Poster and Backdrop Direct Association', () 
     { title: 'The Dark Knight', posterKey: 'qJ2tW6WMUDux911r6m7haRef0WH', backdropKey: 'nMKdUUepR0i5zn0y1T4CsSB5chy' },
     { title: 'Oppenheimer', posterKey: '8Gxv8gSFCU0XGDykEGv7zR1n2ua', backdropKey: 'nb3xI8XI3w4pMVZ38VijbsyBqP4' },
     { title: 'The Matrix', posterKey: 'f89U3ADr1oiB1s9GkdPOEpXUk5H', backdropKey: 'ncEsesgOJDNrTUED89hYbA117wo' },
-    { title: 'Dune: Part Two', posterKey: '1pdfLvkbY9ohJlCjQH2CZjjYVvJ', backdropKey: 'xJHokMbljvjADYdit5fK5VQsXEG' },
-    { title: 'Avatar: Fire and Ash', posterKey: '7WsyChQLEftFiDOVTGkv3hFpyyt', backdropKey: 'xJHokMbljvjADYdit5fK5VQsXEG' },
     { title: 'Stranger Things', posterKey: '49WJfeN0moxb9IPfGn8AIqMGskD', backdropKey: '56v2KjBlU4XaOv9rVYEQypROD7P' },
     { title: 'Game of Thrones', posterKey: 'u3bZgnGQ9T01sWNhyveQz0wH0Hl', backdropKey: '2OMB0ynKlyIenMJWI2Dy9IWT4c' },
-    { title: 'Breaking Bad', posterKey: 'ztkUQFLlC19CCMYHW9o1zWhJRNq', backdropKey: 'tsRy63Mu5cu8etL1X7ZLyf7UP1M' },
-    { title: 'The Last of Us', posterKey: '1E5baAaEse26fej7uHcjOgEE2t2', backdropKey: 'uDgy6hyPd82kOHh6I95FLtLnj6p' },
+    { title: 'Breaking Bad', posterKey: 'ggFHVNu6YYI5L9pCfOacjizRGt', backdropKey: 'tsRy63Mu5cu8etL1X7ZLyf7UP1M' },
+    { title: 'The Last of Us', posterKey: 'dmo6TYuuJgaYinXBPjrgG9mB5od', backdropKey: 'uDgy6hyPd82kOHh6I95FLtLnj6p' },
     { title: 'House of the Dragon', posterKey: '1X4h40fcB4WWUmIBK0auT4zRBAV', backdropKey: '2OMB0ynKlyIenMJWI2Dy9IWT4c' }
   ];
 
@@ -39,19 +39,38 @@ describe('Data Integrity - Title to Poster and Backdrop Direct Association', () 
     });
   });
 
-  it('verifies Leo is the featured movie returned by getTrendingAll and owns its metadata', async () => {
+  it('verifies getTrendingAll returns valid trending media items including Titanic, Leo and Inception', async () => {
     const trending = await getTrendingAll('week');
-    const heroMovie = trending.results[0];
-    expect(heroMovie.title).toBe('Leo');
-    expect(heroMovie.original_language).toBe('ta');
-    expect(heroMovie.poster_path).toContain('Leo_%282023_Indian_film%29');
-    expect(heroMovie.backdrop_path).toContain('Leo_%282023_Indian_film%29');
+    const titlesList = trending.results.map((r) => r.title);
+    expect(titlesList).toContain('Titanic');
+    expect(titlesList).toContain('Leo');
+    expect(titlesList).toContain('Inception');
 
-    const heroBackdropUrl = getImageUrl(heroMovie.backdrop_path || heroMovie.poster_path, 'backdrop');
-    expect(heroBackdropUrl).toContain('Leo_%282023_Indian_film%29');
+    const titanic = trending.results.find((r) => r.title === 'Titanic');
+    expect(titanic).toBeDefined();
+    expect(titanic?.original_language).toBe('en');
+    expect(titanic?.poster_path).toContain('9xjZS2rlVxm8SFx8kPC3aIGCOYQ');
+    expect(titanic?.backdrop_path).toContain('rzdPqYx7Um4FUZeD8wpXqjAUcEm');
+
+    const heroBackdropUrl = getImageUrl(titanic?.backdrop_path || titanic?.poster_path, 'backdrop');
+    expect(heroBackdropUrl).toContain('rzdPqYx7Um4FUZeD8wpXqjAUcEm');
   });
 
-  it('verifies searchMulti returns the exact matching movie and its own poster for all titles including Leo & Titanic', async () => {
+  it('verifies getTrendingAll distinguishes between Today and This Week time windows', async () => {
+    const today = await getTrendingAll('day');
+    const week = await getTrendingAll('week');
+
+    const todayTitles = today.results.map((r) => r.title);
+    const weekTitles = week.results.map((r) => r.title);
+
+    expect(todayTitles).toContain('Dune: Part Two');
+    expect(todayTitles).toContain('Oppenheimer');
+    expect(weekTitles).toContain('Titanic');
+    expect(weekTitles).toContain('Inception');
+    expect(todayTitles).not.toEqual(weekTitles);
+  });
+
+  it('verifies searchMulti returns the exact matching movie and its own poster for all titles including Titanic & Leo', async () => {
     for (const { title, posterKey } of titles) {
       const res = await searchMulti(title);
       expect(res.results.length).toBeGreaterThan(0);
@@ -74,17 +93,52 @@ describe('Data Integrity - Title to Poster and Backdrop Direct Association', () 
     }
   });
 
-  it('verifies deduplicateMediaItems successfully removes duplicate content items with identical IDs', () => {
+  it('verifies deduplicateMediaItems successfully removes duplicate content items and prefers valid poster_path', () => {
+    const itemWithNullPoster = {
+      ...normalizeMediaItem(MOCK_MOVIES[1]),
+      poster_path: null,
+    };
+    const itemWithValidPoster = normalizeMediaItem(MOCK_MOVIES[1]);
+
     const rawItems = [
+      itemWithNullPoster,
+      itemWithValidPoster,
       normalizeMediaItem(MOCK_MOVIES[0]),
-      normalizeMediaItem(MOCK_MOVIES[0]), // duplicate Leo
-      normalizeMediaItem(MOCK_MOVIES[1]),
-      normalizeMediaItem(MOCK_MOVIES[1]), // duplicate Titanic
-      normalizeMediaItem(MOCK_MOVIES[2]),
     ];
 
     const deduplicated = deduplicateMediaItems(rawItems);
-    expect(deduplicated.length).toBe(3);
-    expect(deduplicated.map(d => d.id)).toEqual([MOCK_MOVIES[0].id, MOCK_MOVIES[1].id, MOCK_MOVIES[2].id]);
+    expect(deduplicated.length).toBe(2);
+    const item = deduplicated.find((d) => d.id === MOCK_MOVIES[1].id);
+    expect(item?.poster_path).toBeTruthy();
+  });
+
+  it('verifies getTrendingAll and getPopularMovies return distinct data sets', async () => {
+    const trending = await getTrendingAll('week');
+    const popularMovies = await getPopularMovies(1);
+
+    const trendingTitles = trending.results.map((r) => r.title);
+    const popularTitles = popularMovies.results.map((r) => r.title);
+
+    // Ensure they don't start with the exact same 5 titles
+    expect(trendingTitles.slice(0, 5)).not.toEqual(popularTitles.slice(0, 5));
+  });
+
+  it('verifies getHeroFeaturedMovie dynamically returns Dune: Part Two (2024)', async () => {
+    const hero = await getHeroFeaturedMovie();
+    expect(hero.title).toBe('Dune: Part Two');
+    expect(hero.release_date).toContain('2024');
+    expect(hero.poster_path).toContain('1pdfLvkbY9ohJlCjQH2CZjjYVvJ');
+    expect(hero.backdrop_path).toContain('xOMo8BRK7PfcJv9JCnx7s520b2');
+    expect(hero.overview).toContain('Follow the mythic journey of Paul Atreides');
+  });
+
+  it('verifies fetchHomeSpotlightMedia fetches hero and spotlight cards in parallel', async () => {
+    const { heroMovie, spotlightCards } = await fetchHomeSpotlightMedia();
+    expect(heroMovie.title).toBe('Dune: Part Two');
+    expect(spotlightCards.length).toBe(3);
+    expect(spotlightCards[0].title).toBe('Oppenheimer');
+    expect(spotlightCards[1].title).toBe('Interstellar');
+    expect(spotlightCards[2].title).toBe('The Batman');
   });
 });
+

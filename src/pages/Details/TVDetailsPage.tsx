@@ -3,17 +3,18 @@ import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getTVDetails } from '@/services/tmdb/tv';
 import { getImageUrl, normalizeMediaItem } from '@/utils/tmdbHelpers';
-import { formatDate, formatRating, formatLanguage } from '@/utils/formatters';
+import { formatDate, formatRating, formatLanguage, formatTVRuntime } from '@/utils/formatters';
 import { Button } from '@/components/common/Button';
 import { Badge } from '@/components/common/Badge';
 import { MovieCarousel } from '@/components/movie/MovieCarousel';
 import { DetailsSkeleton } from '@/components/common/Skeleton';
 import { ErrorState } from '@/components/common/ErrorState';
 import { TrailerModal } from '@/components/common/TrailerModal';
+import { PosterImage } from '@/components/common/PosterImage';
 import { useWatchlist } from '@/context/WatchlistContext';
 import { useFavorites } from '@/context/FavoritesContext';
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
-import { Play, Bookmark, Heart, Star, Calendar, Tv, Layers } from 'lucide-react';
+import { Play, Bookmark, Heart, Star, Calendar, Tv, Layers, Clock } from 'lucide-react';
 
 export const TVDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -44,7 +45,6 @@ export const TVDetailsPage: React.FC = () => {
   const inFavorites = isFavorite(tv.id, 'tv');
 
   const backdropUrl = getImageUrl(tv.backdrop_path, 'backdrop');
-  const posterUrl = getImageUrl(tv.poster_path, 'poster');
 
   const cast = tv.credits?.cast || [];
   const videos = tv.videos?.results || [];
@@ -67,7 +67,12 @@ export const TVDetailsPage: React.FC = () => {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-8 w-full">
           <div className="flex flex-col md:flex-row gap-8 items-start md:items-end">
             <div className="w-48 sm:w-64 md:w-72 aspect-[2/3] rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-700/80 bg-slate-900 shrink-0 mx-auto md:mx-0">
-              <img src={posterUrl} alt={tv.name} className="w-full h-full object-cover" />
+              <PosterImage
+                src={tv.poster_path}
+                alt={tv.name}
+                priority={true}
+                className="w-full h-full object-cover"
+              />
             </div>
 
             <div className="flex flex-col gap-4 flex-1 text-center md:text-left">
@@ -100,6 +105,10 @@ export const TVDetailsPage: React.FC = () => {
                 <div className="flex items-center gap-1">
                   <Calendar className="w-4 h-4 text-slate-400" />
                   <span>First Aired: {formatDate(tv.first_air_date)}</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <Clock className="w-4 h-4 text-slate-400" />
+                  <span>{formatTVRuntime(tv.episode_run_time)}</span>
                 </div>
                 <div className="flex items-center gap-1 font-semibold text-cyan-300">
                   <Layers className="w-4 h-4" />
@@ -210,6 +219,10 @@ export const TVDetailsPage: React.FC = () => {
             <div className="flex justify-between items-center">
               <span className="text-slate-400">Total Episodes</span>
               <span className="font-semibold text-slate-200">{tv.number_of_episodes}</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-slate-400">Episode Runtime</span>
+              <span className="font-semibold text-slate-200">{formatTVRuntime(tv.episode_run_time)}</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-slate-400">Language</span>

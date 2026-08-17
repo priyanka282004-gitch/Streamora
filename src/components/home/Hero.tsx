@@ -18,7 +18,7 @@ export const Hero: React.FC<HeroProps> = ({ item, onOpenTrailer }) => {
   const { isInWatchlist, toggleWatchlist } = useWatchlist();
   const inWatchlist = isInWatchlist(item.id, item.media_type);
 
-  const backdropUrl = getImageUrl(item.backdrop_path || item.poster_path, 'backdrop');
+  const backdropUrl = getImageUrl(item.backdrop_path || item.poster_path, 'original');
   const detailPath = item.media_type === 'movie' ? `/movie/${item.id}` : `/tv/${item.id}`;
 
   return (
@@ -29,7 +29,7 @@ export const Hero: React.FC<HeroProps> = ({ item, onOpenTrailer }) => {
           src={backdropUrl}
           alt={item.title}
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-right sm:object-center scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out filter brightness-105 contrast-105"
+          className="w-full h-full object-cover object-center sm:object-[center_25%] transition-transform duration-1000 ease-out filter brightness-100 contrast-105"
           onError={(e) => {
             const target = e.target as HTMLImageElement;
             const posterSrc = getImageUrl(item.poster_path, 'poster');
@@ -40,9 +40,9 @@ export const Hero: React.FC<HeroProps> = ({ item, onOpenTrailer }) => {
             }
           }}
         />
-        {/* Layered Gradient Overlays for Cinematic Contrast and Legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 sm:via-slate-950/70 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-dark-bg via-dark-bg/50 to-transparent" />
+        {/* Layered Gradient Overlays for Cinematic Contrast and Text Legibility */}
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 sm:via-slate-950/75 lg:via-slate-950/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-dark-bg via-dark-bg/60 to-transparent" />
       </div>
 
       {/* Content Container (Vertically Centered) */}
@@ -53,11 +53,11 @@ export const Hero: React.FC<HeroProps> = ({ item, onOpenTrailer }) => {
             🔥 TRENDING NOW
           </Badge>
           <Badge variant="glass" size="md" className="uppercase font-semibold tracking-wide">
-            {item.media_type}
+            {item.media_type || 'MOVIE'}
           </Badge>
-          {item.genre_ids && item.genre_ids.length > 0 && (
+          {((item.genres && item.genres.length > 0 && item.genres[0].name) || (item.genre_ids && item.genre_ids.length > 0)) && (
             <Badge variant="default" size="md" className="font-medium bg-slate-800/80 text-slate-200 border-slate-700">
-              {getGenreName(item.genre_ids[0])}
+              {item.genres && item.genres.length > 0 ? item.genres[0].name : getGenreName(item.genre_ids![0])}
             </Badge>
           )}
         </div>
@@ -71,20 +71,31 @@ export const Hero: React.FC<HeroProps> = ({ item, onOpenTrailer }) => {
         <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-300 font-medium flex-wrap">
           <div className="flex items-center gap-1.5 text-amber-400 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-lg border border-amber-400/30 shadow-md">
             <Star className="w-4 h-4 fill-amber-400" />
-            <span className="font-bold text-white">{formatRating(item.vote_average)}</span>
+            <span className="font-bold text-white">
+              {item.vote_average && item.vote_average > 0 ? formatRating(item.vote_average) : 'Rating pending'}
+            </span>
           </div>
           <span className="text-slate-500 font-bold">•</span>
-          <span className="font-semibold text-slate-200">{formatYear(item.release_date)}</span>
-          {item.runtime && (
-            <>
-              <span className="text-slate-500 font-bold">•</span>
-              <span className="text-slate-300">{item.runtime} minutes</span>
-            </>
-          )}
+          <span className="font-semibold text-slate-200">{formatYear(item.release_date) || '2026'}</span>
+          <span className="text-slate-500 font-bold">•</span>
+          <span className="text-slate-300">
+            {item.runtime
+              ? typeof item.runtime === 'number'
+                ? Math.floor(item.runtime / 60) > 0
+                  ? `${Math.floor(item.runtime / 60)}h ${item.runtime % 60}m`
+                  : `${item.runtime}m`
+                : item.runtime
+              : 'N/A'}
+          </span>
           <span className="text-slate-500 font-bold">•</span>
           <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-cyan-400 border border-cyan-500/30 uppercase tracking-widest">
-            Ultra HD
+            ULTRA HD
           </span>
+          {item.original_language && item.original_language !== 'en' && (
+            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-amber-400 border border-amber-500/30 uppercase tracking-widest">
+              {item.original_language === 'ta' ? 'TAMIL' : item.original_language.toUpperCase()}
+            </span>
+          )}
         </div>
 
         {/* Short Overview Synopsis */}

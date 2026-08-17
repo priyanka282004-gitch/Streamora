@@ -76,8 +76,9 @@ export const Navbar: React.FC = () => {
               <NavLink
                 key={link.path}
                 to={link.path}
+                end={link.path === '/'}
                 className={({ isActive }) =>
-                  `flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-500 ${
+                  `flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 ${
                     isActive
                       ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30 font-semibold'
                       : 'text-slate-300 hover:text-white hover:bg-slate-800/60 dark:text-slate-300 dark:hover:text-white'
@@ -97,7 +98,7 @@ export const Navbar: React.FC = () => {
           <button
             onClick={handleSurpriseMe}
             title="Surprise Me (Random Movie/TV)"
-            className="hidden sm:flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-purple-600/20 to-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:border-cyan-400 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 active:scale-95"
+            className="hidden sm:flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-purple-600/20 to-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:border-cyan-400 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 active:scale-95"
           >
             <Shuffle className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
             <span>Surprise Me</span>
@@ -178,9 +179,10 @@ export const Navbar: React.FC = () => {
               <NavLink
                 key={link.path}
                 to={link.path}
+                end={link.path === '/'}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition-all ${
+                  `flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 ${
                     isActive
                       ? 'bg-brand-600 text-white font-semibold shadow-lg shadow-brand-600/30'
                       : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'

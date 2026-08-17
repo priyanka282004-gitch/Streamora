@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { getTrendingAll } from '@/services/tmdb/trending';
-import { getPopularMovies } from '@/services/tmdb/movies';
+import { getPopularMovies, fetchHomeSpotlightMedia } from '@/services/tmdb/movies';
 import { getPopularTVShows } from '@/services/tmdb/tv';
 import { Hero } from '@/components/home/Hero';
 import { MovieCarousel } from '@/components/movie/MovieCarousel';
@@ -10,7 +10,7 @@ import { TrailerModal } from '@/components/common/TrailerModal';
 import { HeroSkeleton, MovieCardSkeleton } from '@/components/common/Skeleton';
 import { ErrorState } from '@/components/common/ErrorState';
 import { MediaItem } from '@/types/tmdb';
-import { ALL_GENRES } from '@/constants/genres';
+import { ALL_GENRES, GENRE_ICONS } from '@/constants/genres';
 import { Link } from 'react-router-dom';
 import { Sparkles, ArrowRight, Clock } from 'lucide-react';
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
@@ -22,7 +22,19 @@ export const HomePage: React.FC = () => {
 
   const { recentlyViewed } = useRecentlyViewed();
 
-  // Queries using TanStack Query
+  // Parallel Fetch for Hero (Dune: Part Two) & Spotlight Featured Cards (Oppenheimer, Interstellar, The Batman)
+  const {
+    data: spotlightData,
+    isLoading: isSpotlightLoading,
+    isError: isSpotlightError,
+  } = useQuery({
+    queryKey: ['homeSpotlightMedia'],
+    queryFn: () => fetchHomeSpotlightMedia(),
+    staleTime: 1000 * 60 * 10,
+    gcTime: 1000 * 60 * 30,
+  });
+
+  // Discovery Queries using TanStack Query
   const {
     data: trendingData,
     isLoading: isTrendingLoading,
@@ -43,7 +55,8 @@ export const HomePage: React.FC = () => {
     queryFn: () => getPopularTVShows(1),
   });
 
-  const heroItem = trendingData?.results[0];
+  const heroItem = spotlightData?.heroMovie;
+
   const trendingItems = deduplicateMediaItems(
     (trendingData?.results || []).filter((item) => item.id !== heroItem?.id)
   );
@@ -52,7 +65,7 @@ export const HomePage: React.FC = () => {
   );
   const popularTVItems = deduplicateMediaItems(popularTVData?.results || []);
 
-  if (isTrendingError) {
+  if (isTrendingError && isSpotlightError) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-16">
         <ErrorState onRetry={() => refetchTrending()} />
@@ -62,8 +75,8 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-      {/* Hero Banner */}
-      {isTrendingLoading || !heroItem ? (
+      {/* Hero Banner (Single Static Banner) */}
+      {isSpotlightLoading || !heroItem ? (
         <HeroSkeleton />
       ) : (
         <Hero item={heroItem} onOpenTrailer={(item) => setSelectedTrailerMedia(item)} />
@@ -171,9 +184,14 @@ export const HomePage: React.FC = () => {
             <Link
               key={genre.id}
               to={`/discover?genre=${genre.id}`}
-              className="p-4 rounded-2xl bg-dark-card border border-slate-800 hover:border-brand-500/50 hover:bg-slate-800/80 text-center font-semibold text-sm text-slate-200 hover:text-white transition-all shadow-md group"
+              className="p-3.5 rounded-2xl bg-dark-card/90 hover:bg-slate-800 border border-slate-800 hover:border-brand-500/50 flex flex-col items-center justify-center gap-1.5 text-center transition-all duration-200 shadow-md group hover:-translate-y-1 hover:shadow-brand-500/10"
             >
-              <span className="group-hover:scale-105 inline-block transition-transform">{genre.name}</span>
+              <span className="text-xl group-hover:scale-125 transition-transform duration-200">
+                {GENRE_ICONS[genre.name] || '🎬'}
+              </span>
+              <span className="font-semibold text-xs text-slate-200 group-hover:text-white transition-colors">
+                {genre.name}
+              </span>
             </Link>
           ))}
         </div>

@@ -4,15 +4,12 @@ import { useWatchlist } from '@/context/WatchlistContext';
 import { useFavorites } from '@/context/FavoritesContext';
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
 import { User, Sun, Moon, Monitor, Bookmark, Heart, Clock, ShieldCheck } from 'lucide-react';
-import { isApiKeyValid } from '@/services/tmdb/client';
 
 export const ProfilePage: React.FC = () => {
   const { theme, setTheme } = useTheme();
   const { watchlistCount } = useWatchlist();
   const { favoritesCount } = useFavorites();
   const { recentlyViewedCount } = useRecentlyViewed();
-
-  const apiKeyActive = isApiKeyValid();
 
   const themes: Array<{ id: Theme; name: string; icon: React.ReactNode }> = [
     { id: 'dark', name: 'Cinematic Dark', icon: <Moon className="w-5 h-5 text-indigo-400" /> },
@@ -36,15 +33,9 @@ export const ProfilePage: React.FC = () => {
             Frontend Client Preferences & Activity Statistics
           </p>
           <div className="flex items-center gap-2 mt-1 justify-center sm:justify-start">
-            <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${
-                apiKeyActive
-                  ? 'bg-emerald-950/60 text-emerald-300 border-emerald-800'
-                  : 'bg-amber-950/60 text-amber-300 border-amber-800'
-              }`}
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              {apiKeyActive ? 'Live TMDB API Active' : 'Offline Fallback Mode Active'}
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border bg-brand-950/60 text-brand-300 border-brand-800/80">
+              <ShieldCheck className="w-3.5 h-3.5 text-brand-400" />
+              Verified Explorer
             </span>
           </div>
         </div>

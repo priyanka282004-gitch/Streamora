@@ -27,12 +27,28 @@ export const formatRating = (rating?: number | null): string => {
 };
 
 export const formatRuntime = (minutes?: number | null): string => {
-  if (!minutes || minutes <= 0) return 'N/A';
+  if (!minutes || minutes <= 0) return 'Runtime unavailable';
   const hours = Math.floor(minutes / 60);
   const remainingMinutes = minutes % 60;
   if (hours === 0) return `${remainingMinutes}m`;
   if (remainingMinutes === 0) return `${hours}h`;
   return `${hours}h ${remainingMinutes}m`;
+};
+
+export const formatTVRuntime = (
+  episodeRunTime?: number[] | null,
+  fallbackRuntime?: number | null
+): string => {
+  if (episodeRunTime && Array.isArray(episodeRunTime) && episodeRunTime.length > 0) {
+    const firstVal = episodeRunTime[0];
+    if (typeof firstVal === 'number' && firstVal > 0) {
+      return `${firstVal}m`;
+    }
+  }
+  if (typeof fallbackRuntime === 'number' && fallbackRuntime > 0) {
+    return `${fallbackRuntime}m`;
+  }
+  return 'Runtime unavailable';
 };
 
 export const formatCurrency = (amount?: number | null): string => {

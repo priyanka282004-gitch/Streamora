@@ -1,6 +1,151 @@
 import { MovieDetails, TVDetails, MediaItem } from '@/types/tmdb';
 
+export const MOCK_HERO_MOVIE: MovieDetails = {
+  id: 693134,
+  title: 'Dune: Part Two',
+  original_title: 'Dune: Part Two',
+  overview:
+    'Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, he endeavors to prevent a terrible future only he can foresee.',
+  poster_path: '/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg',
+  backdrop_path: '/xOMo8BRK7PfcJv9JCnx7s520b2.jpg',
+  release_date: '2024-02-27',
+  vote_average: 8.2,
+  vote_count: 5600,
+  genre_ids: [878, 12],
+  genres: [
+    { id: 878, name: 'Science Fiction' },
+    { id: 12, name: 'Adventure' },
+  ],
+  popularity: 850.4,
+  adult: false,
+  runtime: 167,
+  budget: 190000000,
+  revenue: 714444358,
+  tagline: 'Long live the fighters.',
+  status: 'Released',
+  original_language: 'en',
+  media_type: 'movie',
+  credits: {
+    cast: [
+      { id: 1190668, name: 'Timothée Chalamet', character: 'Paul Atreides', profile_path: '/7m3p5q1.jpg' },
+      { id: 505710, name: 'Zendaya', character: 'Chani', profile_path: '/6KEyR5P7h2a.jpg' },
+      { id: 938, name: 'Rebecca Ferguson', character: 'Lady Jessica', profile_path: '/k5D2q8.jpg' },
+      { id: 1373737, name: 'Florence Pugh', character: 'Princess Irulan', profile_path: '/wo2hJpn04.jpg' },
+      { id: 3894, name: 'Javier Bardem', character: 'Stilgar', profile_path: '/7m3p5q1.jpg' },
+    ],
+  },
+  videos: {
+    results: [
+      {
+        id: 'v_dune_hero_1',
+        key: 'Way9Dexny3w',
+        name: 'Dune: Part Two Official Trailer',
+        site: 'YouTube',
+        type: 'Trailer',
+        official: true,
+        published_at: '2024-01-20T12:00:00.000Z',
+      },
+    ],
+  },
+};
+
+export const MOCK_THE_BATMAN_MOVIE: MovieDetails = {
+  id: 414906,
+  title: 'The Batman',
+  original_title: 'The Batman',
+  overview:
+    'In his second year of fighting crime, Batman uncovers corruption in Gotham City that connects to his own family while facing a serial killer known as the Riddler.',
+  poster_path: '/74xTEgt7R36Fpooo50r9T25onhq.jpg',
+  backdrop_path: '/b0PlSFdDwbyK0cf5RxwDpaOJQvQ.jpg',
+  release_date: '2022-03-01',
+  vote_average: 7.7,
+  vote_count: 9500,
+  genre_ids: [28, 80, 18],
+  genres: [
+    { id: 28, name: 'Action' },
+    { id: 80, name: 'Crime' },
+    { id: 18, name: 'Drama' },
+  ],
+  popularity: 320.0,
+  adult: false,
+  runtime: 176,
+  budget: 185000000,
+  revenue: 770945583,
+  tagline: 'Unmask the truth.',
+  status: 'Released',
+  original_language: 'en',
+  media_type: 'movie',
+  credits: {
+    cast: [
+      { id: 11288, name: 'Robert Pattinson', character: 'Bruce Wayne / The Batman', profile_path: '/7m3p5q1.jpg' },
+      { id: 37153, name: 'Zoë Kravitz', character: 'Selina Kyle / Catwoman', profile_path: '/6KEyR5P7h2a.jpg' },
+      { id: 5293, name: 'Paul Dano', character: 'Edward Nashton / The Riddler', profile_path: '/k5D2q8.jpg' },
+      { id: 1333, name: 'Colin Farrell', character: 'Oswald Cobblepot / The Penguin', profile_path: '/wo2hJpn04.jpg' },
+    ],
+  },
+  videos: {
+    results: [
+      {
+        id: 'v_the_batman_1',
+        key: 'mqqft2x_Aa4',
+        name: 'The Batman Official Main Trailer',
+        site: 'YouTube',
+        type: 'Trailer',
+        official: true,
+        published_at: '2021-10-16T12:00:00.000Z',
+      },
+    ],
+  },
+};
+
 export const MOCK_MOVIES: MovieDetails[] = [
+  MOCK_HERO_MOVIE,
+  MOCK_THE_BATMAN_MOVIE,
+  {
+    id: 597,
+    title: 'Titanic',
+    original_title: 'Titanic',
+    overview: '101-year-old Rose DeWitt Bukater tells the story of her life aboard the Titanic, 84 years later. A young Rose boards the ship with her mother and fiancé. Meanwhile, Jack Dawson and Fabrizio De Rossi win third-class tickets aboard the ship. The story tells of their romance and the tragic sinking.',
+    poster_path: '/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg',
+    backdrop_path: '/rzdPqYx7Um4FUZeD8wpXqjAUcEm.jpg',
+    release_date: '1997-11-18',
+    vote_average: 7.9,
+    vote_count: 24800,
+    genre_ids: [18, 10749],
+    genres: [
+      { id: 18, name: 'Drama' },
+      { id: 10749, name: 'Romance' },
+    ],
+    popularity: 180.5,
+    adult: false,
+    runtime: 194,
+    budget: 200000000,
+    revenue: 2264743305,
+    tagline: 'Nothing on Earth could come between them.',
+    status: 'Released',
+    original_language: 'en',
+    media_type: 'movie',
+    credits: {
+      cast: [
+        { id: 6193, name: 'Leonardo DiCaprio', character: 'Jack Dawson', profile_path: '/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg' },
+        { id: 204, name: 'Kate Winslet', character: 'Rose DeWitt Bukater', profile_path: '/k503Qom9w4B4Yq35qQxN5hQvHjG.jpg' },
+        { id: 1954, name: 'Billy Zane', character: 'Cal Hockley', profile_path: '/zsmf2n0mQ6RkQG7Kk3U6mY3VfQ.jpg' },
+        { id: 205, name: 'Bill Paxton', character: 'Brock Lovett', profile_path: '/lms3d3zYQ6rK8n2f9V8k1p6xZ5.jpg' },
+      ],
+    },
+    videos: {
+      results: [
+        {
+          id: 'v_titanic_1',
+          key: 'kVrqfYjkTdQ',
+          name: 'Titanic 25th Anniversary Official Trailer',
+          site: 'YouTube',
+          type: 'Trailer',
+          official: true,
+        },
+      ],
+    },
+  },
   {
     id: 945729,
     title: 'Leo',
@@ -48,51 +193,6 @@ export const MOCK_MOVIES: MovieDetails[] = [
     },
   },
   {
-    id: 597,
-    title: 'Titanic',
-    original_title: 'Titanic',
-    overview: '101-year-old Rose DeWitt Bukater tells the story of her life aboard the Titanic, 84 years later. A young Rose boards the ship with her mother and fiancé. Meanwhile, Jack Dawson and Fabrizio De Rossi win third-class tickets aboard the ship. The story tells of their romance and the tragic sinking.',
-    poster_path: '/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg',
-    backdrop_path: '/rzdPqYx7Um4FUZeD8wpXqjAUcEm.jpg',
-    release_date: '1997-11-18',
-    vote_average: 7.9,
-    vote_count: 24800,
-    genre_ids: [18, 10749],
-    genres: [
-      { id: 18, name: 'Drama' },
-      { id: 10749, name: 'Romance' },
-    ],
-    popularity: 180.5,
-    adult: false,
-    runtime: 194,
-    budget: 200000000,
-    revenue: 2264743305,
-    tagline: 'Nothing on Earth could come between them.',
-    status: 'Released',
-    original_language: 'en',
-    media_type: 'movie',
-    credits: {
-      cast: [
-        { id: 6193, name: 'Leonardo DiCaprio', character: 'Jack Dawson', profile_path: '/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg' },
-        { id: 204, name: 'Kate Winslet', character: 'Rose DeWitt Bukater', profile_path: '/k503Qom9w4B4Yq35qQxN5hQvHjG.jpg' },
-        { id: 1954, name: 'Billy Zane', character: 'Cal Hockley', profile_path: '/zsmf2n0mQ6RkQG7Kk3U6mY3VfQ.jpg' },
-        { id: 205, name: 'Bill Paxton', character: 'Brock Lovett', profile_path: '/lms3d3zYQ6rK8n2f9V8k1p6xZ5.jpg' },
-      ],
-    },
-    videos: {
-      results: [
-        {
-          id: 'v_titanic_1',
-          key: 'kVrqfYjkTdQ',
-          name: 'Titanic 25th Anniversary Official Trailer',
-          site: 'YouTube',
-          type: 'Trailer',
-          official: true,
-        },
-      ],
-    },
-  },
-  {
     id: 1061474,
     title: 'Superman',
     original_title: 'Superman',
@@ -127,7 +227,7 @@ export const MOCK_MOVIES: MovieDetails[] = [
       results: [
         {
           id: 'v_sup_1',
-          key: 'uhUht6v2b4I',
+          key: 'uhUht6vAsMY',
           name: 'Superman Official Teaser Trailer',
           site: 'YouTube',
           type: 'Trailer',
@@ -170,7 +270,7 @@ export const MOCK_MOVIES: MovieDetails[] = [
       results: [
         {
           id: 'v_vikram_1',
-          key: 'OKBMCLzuvWY',
+          key: 'OKBMCL-frPU',
           name: 'Vikram Official Tamil Trailer',
           site: 'YouTube',
           type: 'Trailer',
@@ -388,22 +488,15 @@ export const MOCK_MOVIES: MovieDetails[] = [
     media_type: 'movie',
     credits: {
       cast: [
-        { id: 3894, name: 'Christian Bale', character: 'Bruce Wayne / Batman', profile_path: '/b7fTC9WFkgq6o47UGne.jpg' },
-        { id: 1810, name: 'Heath Ledger', character: 'Joker', profile_path: '/5Y9HnYYa9jF40v9K7m3.jpg' },
-        { id: 3895, name: 'Michael Caine', character: 'Alfred Pennyworth', profile_path: '/klNx3Vf2W7aK8Y9m7Q3k5L0n.jpg' },
-        { id: 64, name: 'Gary Oldman', character: 'James Gordon', profile_path: '/2v9J0Y8n6K3w9.jpg' },
+        { id: 3894, name: 'Christian Bale', character: 'Bruce Wayne / Batman', profile_path: '/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg' },
+        { id: 1810, name: 'Heath Ledger', character: 'Joker', profile_path: '/k503Qom9w4B4Yq35qQxN5hQvHjG.jpg' },
+        { id: 3895, name: 'Michael Caine', character: 'Alfred Pennyworth', profile_path: '/zsmf2n0mQ6RkQG7Kk3U6mY3VfQ.jpg' },
+        { id: 64, name: 'Gary Oldman', character: 'James Gordon', profile_path: '/lms3d3zYQ6rK8n2f9V8k1p6xZ5.jpg' },
       ],
     },
     videos: {
       results: [
-        {
-          id: 'v_tdk_1',
-          key: 'EXeTwQWrcwY',
-          name: 'The Dark Knight Official Trailer',
-          site: 'YouTube',
-          type: 'Trailer',
-          official: true,
-        },
+        { id: 'v_tdk_1', key: 'EXeTwQWrcwY', name: 'The Dark Knight Official Trailer', site: 'YouTube', type: 'Trailer', official: true },
       ],
     },
   },
@@ -411,20 +504,20 @@ export const MOCK_MOVIES: MovieDetails[] = [
     id: 872585,
     title: 'Oppenheimer',
     original_title: 'Oppenheimer',
-    overview: 'The story of J. Robert Oppenheimer’s role in the development of the atomic bomb during World War II, examining the moral dilemmas and political consequences that followed.',
+    overview: 'The story of J. Robert Oppenheimer\'s role in the development of the atomic bomb during World War II.',
     poster_path: '/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg',
     backdrop_path: '/nb3xI8XI3w4pMVZ38VijbsyBqP4.jpg',
     release_date: '2023-07-19',
     vote_average: 8.1,
-    vote_count: 9100,
+    vote_count: 9200,
     genre_ids: [18, 36],
     genres: [
       { id: 18, name: 'Drama' },
       { id: 36, name: 'History' },
     ],
-    popularity: 142.1,
+    popularity: 130.5,
     adult: false,
-    runtime: 181,
+    runtime: 180,
     budget: 100000000,
     revenue: 957000000,
     tagline: 'The world forever changes.',
@@ -433,9 +526,8 @@ export const MOCK_MOVIES: MovieDetails[] = [
     media_type: 'movie',
     credits: {
       cast: [
-        { id: 2037, name: 'Cillian Murphy', character: 'J. Robert Oppenheimer', profile_path: '/360VhPudn5gB9a3k8.jpg' },
-        { id: 5081, name: 'Emily Blunt', character: 'Katherine "Kitty" Oppenheimer', profile_path: '/nPJXaRMQgKskb6z.jpg' },
-        { id: 3223, name: 'Robert Downey Jr.', character: 'Lewis Strauss', profile_path: '/5qHNjhtjMD4Ywh3.jpg' },
+        { id: 2037, name: 'Cillian Murphy', character: 'J. Robert Oppenheimer', profile_path: '/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg' },
+        { id: 505710, name: 'Emily Blunt', character: 'Katherine "Kitty" Oppenheimer', profile_path: '/k503Qom9w4B4Yq35qQxN5hQvHjG.jpg' },
       ],
     },
     videos: {
@@ -453,13 +545,13 @@ export const MOCK_MOVIES: MovieDetails[] = [
     backdrop_path: '/ncEsesgOJDNrTUED89hYbA117wo.jpg',
     release_date: '1999-03-30',
     vote_average: 8.2,
-    vote_count: 25400,
+    vote_count: 24500,
     genre_ids: [28, 878],
     genres: [
       { id: 28, name: 'Action' },
       { id: 878, name: 'Science Fiction' },
     ],
-    popularity: 115.3,
+    popularity: 110.2,
     adult: false,
     runtime: 136,
     tagline: 'Welcome to the Real World.',
@@ -468,83 +560,13 @@ export const MOCK_MOVIES: MovieDetails[] = [
     media_type: 'movie',
     credits: {
       cast: [
-        { id: 6384, name: 'Keanu Reeves', character: 'Thomas A. Anderson / Neo', profile_path: '/4D0PpNI0kmP58h0wTA.jpg' },
-        { id: 2975, name: 'Laurence Fishburne', character: 'Morpheus', profile_path: '/8suOhUmPbf09v4.jpg' },
-        { id: 530, name: 'Carrie-Anne Moss', character: 'Trinity', profile_path: '/8C50eH4qL7n.jpg' },
+        { id: 6384, name: 'Keanu Reeves', character: 'Thomas A. Anderson / Neo', profile_path: '/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg' },
+        { id: 2975, name: 'Laurence Fishburne', character: 'Morpheus', profile_path: '/k503Qom9w4B4Yq35qQxN5hQvHjG.jpg' },
       ],
     },
     videos: {
       results: [
         { id: 'v_matrix_1', key: 'vKQi3bBA1y8', name: 'The Matrix Official Trailer', site: 'YouTube', type: 'Trailer', official: true },
-      ],
-    },
-  },
-  {
-    id: 693134,
-    title: 'Dune: Part Two',
-    original_title: 'Dune: Part Two',
-    overview: 'Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a warpath of revenge against the conspirators who destroyed his family.',
-    poster_path: '/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg',
-    backdrop_path: '/xJHokMbljvjADYdit5fK5VQsXEG.jpg',
-    release_date: '2024-02-27',
-    vote_average: 8.2,
-    vote_count: 5400,
-    genre_ids: [878, 12],
-    genres: [
-      { id: 878, name: 'Science Fiction' },
-      { id: 12, name: 'Adventure' },
-    ],
-    popularity: 190.2,
-    adult: false,
-    runtime: 166,
-    tagline: 'Long live the fighters.',
-    status: 'Released',
-    original_language: 'en',
-    media_type: 'movie',
-    credits: {
-      cast: [
-        { id: 1190668, name: 'Timothée Chalamet', character: 'Paul Atreides', profile_path: '/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg' },
-        { id: 505710, name: 'Zendaya', character: 'Chani', profile_path: '/k503Qom9w4B4Yq35qQxN5hQvHjG.jpg' },
-      ],
-    },
-    videos: {
-      results: [
-        { id: 'v_dune_1', key: 'Way9Dexny3w', name: 'Dune Part Two Trailer', site: 'YouTube', type: 'Trailer', official: true },
-      ],
-    },
-  },
-  {
-    id: 83533,
-    title: 'Avatar: Fire and Ash',
-    original_title: 'Avatar: Fire and Ash',
-    overview: 'Jake Sully and Neytiri encounter a new, aggressive volcanic clan of Na\'vi known as the Ash People on the moon Pandora.',
-    poster_path: '/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg',
-    backdrop_path: '/xJHokMbljvjADYdit5fK5VQsXEG.jpg',
-    release_date: '2025-12-19',
-    vote_average: 8.0,
-    vote_count: 2200,
-    genre_ids: [28, 12, 878],
-    genres: [
-      { id: 28, name: 'Action' },
-      { id: 12, name: 'Adventure' },
-      { id: 878, name: 'Science Fiction' },
-    ],
-    popularity: 220.5,
-    adult: false,
-    runtime: 180,
-    tagline: 'The fire inside.',
-    status: 'Post Production',
-    original_language: 'en',
-    media_type: 'movie',
-    credits: {
-      cast: [
-        { id: 65731, name: 'Sam Worthington', character: 'Jake Sully', profile_path: '/wo2hJpn04.jpg' },
-        { id: 8691, name: 'Zoe Saldaña', character: 'Neytiri', profile_path: '/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg' },
-      ],
-    },
-    videos: {
-      results: [
-        { id: 'v_avatar_1', key: 'd9MyW72ELq0', name: 'Avatar Fire and Ash Teaser', site: 'YouTube', type: 'Trailer', official: true },
       ],
     },
   },
@@ -570,6 +592,7 @@ export const MOCK_TV_SHOWS: TVDetails[] = [
     popularity: 310.4,
     number_of_seasons: 4,
     number_of_episodes: 34,
+    episode_run_time: [50, 65],
     tagline: 'Every ending has a beginning.',
     status: 'Returning Series',
     original_language: 'en',
@@ -609,6 +632,7 @@ export const MOCK_TV_SHOWS: TVDetails[] = [
     popularity: 380.2,
     number_of_seasons: 8,
     number_of_episodes: 73,
+    episode_run_time: [57],
     tagline: 'Winter is coming.',
     status: 'Ended',
     original_language: 'en',
@@ -625,7 +649,7 @@ export const MOCK_TV_SHOWS: TVDetails[] = [
     },
     videos: {
       results: [
-        { id: 'v_got_1', key: 'bjqEWgDVPe0', name: 'Game of Thrones Season 1 Trailer', site: 'YouTube', type: 'Trailer', official: true },
+        { id: 'v_got_1', key: 'KPLWWIOCOOQ', name: 'Game of Thrones Official Trailer', site: 'YouTube', type: 'Trailer', official: true },
       ],
     },
   },
@@ -634,7 +658,7 @@ export const MOCK_TV_SHOWS: TVDetails[] = [
     name: 'Breaking Bad',
     original_name: 'Breaking Bad',
     overview: 'Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of two years left to live. He chooses to enter a dangerous world of drugs and crime.',
-    poster_path: '/ztkUQFLlC19CCMYHW9o1zWhJRNq.jpg',
+    poster_path: '/ggFHVNu6YYI5L9pCfOacjizRGt.jpg',
     backdrop_path: '/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg',
     first_air_date: '2008-01-20',
     vote_average: 8.9,
@@ -647,12 +671,13 @@ export const MOCK_TV_SHOWS: TVDetails[] = [
     popularity: 250.1,
     number_of_seasons: 5,
     number_of_episodes: 62,
+    episode_run_time: [47],
     tagline: 'Change the equation.',
     status: 'Ended',
     original_language: 'en',
     media_type: 'tv',
     seasons: [
-      { id: 3572, name: 'Season 1', overview: 'Walter White meets Jesse Pinkman.', poster_path: '/ztkUQFLlC19CCMYHW9o1zWhJRNq.jpg', season_number: 1, episode_count: 7, air_date: '2008-01-20' },
+      { id: 3572, name: 'Season 1', overview: 'Walter White meets Jesse Pinkman.', poster_path: '/ggFHVNu6YYI5L9pCfOacjizRGt.jpg', season_number: 1, episode_count: 7, air_date: '2008-01-20' },
     ],
     credits: {
       cast: [
@@ -671,7 +696,7 @@ export const MOCK_TV_SHOWS: TVDetails[] = [
     name: 'The Last of Us',
     original_name: 'The Last of Us',
     overview: '20 years after modern civilization has been destroyed, Joel, a hardened survivor, is hired to smuggle Ellie, a 14-year-old girl, out of an oppressive quarantine zone.',
-    poster_path: '/1E5baAaEse26fej7uHcjOgEE2t2.jpg',
+    poster_path: '/dmo6TYuuJgaYinXBPjrgG9mB5od.jpg',
     backdrop_path: '/uDgy6hyPd82kOHh6I95FLtLnj6p.jpg',
     first_air_date: '2023-01-15',
     vote_average: 8.6,
@@ -685,12 +710,13 @@ export const MOCK_TV_SHOWS: TVDetails[] = [
     popularity: 210.6,
     number_of_seasons: 1,
     number_of_episodes: 9,
+    episode_run_time: [55, 80],
     tagline: 'When you’re lost in the darkness, look for the light.',
     status: 'Returning Series',
     original_language: 'en',
     media_type: 'tv',
     seasons: [
-      { id: 144598, name: 'Season 1', overview: 'Joel and Ellie trek across post-pandemic America.', poster_path: '/1E5baAaEse26fej7uHcjOgEE2t2.jpg', season_number: 1, episode_count: 9, air_date: '2023-01-15' },
+      { id: 144598, name: 'Season 1', overview: 'Joel and Ellie trek across post-pandemic America.', poster_path: '/dmo6TYuuJgaYinXBPjrgG9mB5od.jpg', season_number: 1, episode_count: 9, air_date: '2023-01-15' },
     ],
     credits: {
       cast: [
@@ -723,6 +749,7 @@ export const MOCK_TV_SHOWS: TVDetails[] = [
     popularity: 280.5,
     number_of_seasons: 2,
     number_of_episodes: 18,
+    episode_run_time: [60],
     tagline: 'Fire will reign.',
     status: 'Returning Series',
     original_language: 'en',
@@ -780,9 +807,51 @@ export const getMockMediaList = (): MediaItem[] => {
     media_type: 'tv',
     number_of_seasons: t.number_of_seasons,
     number_of_episodes: t.number_of_episodes,
+    episode_run_time: t.episode_run_time,
     tagline: t.tagline,
     original_language: t.original_language || 'en',
   }));
 
   return [...moviesList, ...tvList];
 };
+
+export const getMockPopularMovies = (): MovieDetails[] => {
+  const popularIds = [872585, 157336, 414906, 27205, 155, 603, 1061474, 597];
+  return popularIds
+    .map((id) => MOCK_MOVIES.find((m) => m.id === id))
+    .filter((m): m is MovieDetails => m !== undefined);
+};
+
+export const getMockTrendingMedia = (timeWindow: 'day' | 'week' = 'week'): MediaItem[] => {
+  const all = getMockMediaList();
+  const trendingIds =
+    timeWindow === 'day'
+      ? [
+          { id: 693134, type: 'movie' },
+          { id: 27205, type: 'movie' },
+          { id: 66732, type: 'tv' },
+          { id: 100088, type: 'tv' },
+          { id: 1049233, type: 'movie' },
+          { id: 872585, type: 'movie' },
+          { id: 1396, type: 'tv' },
+          { id: 743563, type: 'movie' },
+        ]
+      : [
+          { id: 597, type: 'movie' },
+          { id: 945729, type: 'movie' },
+          { id: 27205, type: 'movie' },
+          { id: 1399, type: 'tv' },
+          { id: 865581, type: 'movie' },
+          { id: 66732, type: 'tv' },
+          { id: 100088, type: 'tv' },
+          { id: 1396, type: 'tv' },
+          { id: 743563, type: 'movie' },
+          { id: 155, type: 'movie' },
+        ];
+
+  return trendingIds
+    .map(({ id, type }) => all.find((item) => item.id === id && item.media_type === type))
+    .filter((item): item is MediaItem => item !== undefined);
+};
+
+

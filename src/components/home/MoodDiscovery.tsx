@@ -24,7 +24,7 @@ export const MoodDiscovery: React.FC<MoodDiscoveryProps> = ({ onOpenTrailer, exc
   });
 
   return (
-    <section className="my-6 sm:my-8 p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800 flex flex-col gap-6 shadow-xl">
+    <section className="my-1 p-6 sm:p-8 rounded-3xl bg-slate-900/60 border border-slate-800 flex flex-col gap-6 shadow-xl">
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2 text-cyan-400 font-bold text-xs uppercase tracking-widest">
           <Sparkles className="w-4 h-4" />

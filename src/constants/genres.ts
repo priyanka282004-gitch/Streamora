@@ -63,7 +63,32 @@ export const LANGUAGES = [
   { code: 'zh', name: 'Chinese (中文)' },
 ];
 
+export const GENRE_ICONS: Record<string, string> = {
+  Action: '💥',
+  Adventure: '🗺️',
+  Animation: '🎨',
+  Comedy: '🎭',
+  Crime: '🕵️',
+  Documentary: '📹',
+  Drama: '🎬',
+  Family: '👨‍👩‍👧',
+  Fantasy: '🔮',
+  History: '📜',
+  Horror: '👻',
+  Music: '🎵',
+  Mystery: '🔍',
+  Romance: '💖',
+  'Science Fiction': '🚀',
+  'Sci-Fi & Fantasy': '🪐',
+  'Action & Adventure': '🏹',
+  'TV Movie': '📺',
+  Thriller: '⚡',
+  War: '⚔️',
+  Western: '🤠',
+};
+
 export const getGenreName = (genreId: number): string => {
   const genre = ALL_GENRES.find((g) => g.id === genreId);
   return genre ? genre.name : 'Unknown';
 };
+
